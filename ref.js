@@ -15,7 +15,7 @@ var YHC_PARTNERS = {
   readyaimclimb: { name: 'Ready Aim Climb',   logo: '/images/partners/readyaimclimb.png' }
 };
 // Vanity paths that serve the homepage co-branded (keep in sync with netlify.toml)
-var YHC_PARTNER_PATHS = { '/emerson': 'emerson', '/readyaimclimb': 'readyaimclimb' };
+var YHC_PARTNER_PATHS = { '/emerson': 'emerson', '/emerson-live': 'emerson-live', '/emerson-live.html': 'emerson-live', '/readyaimclimb': 'readyaimclimb' };
 
 (function () {
   var ok = function (v) { v = String(v || '').trim().toLowerCase(); return /^[a-z0-9_-]{2,40}$/.test(v) ? v : null; };

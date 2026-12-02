@@ -242,6 +242,13 @@
   status = 200
   force = true
 
+# Emerson & Co. live client demo (event page; registration via app /api/event-register)
+[[redirects]]
+  from = "/emerson-live"
+  to = "/emerson-live.html"
+  status = 200
+  force = true
+
 # Ready Aim Climb
 [[redirects]]
   from = "/readyaimclimb"
@@ -257,6 +264,16 @@
 
 [[headers]]
   for = "/emerson"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/emerson-live"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/emerson-live.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
