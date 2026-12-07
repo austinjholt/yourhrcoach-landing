@@ -20,9 +20,9 @@
   var GREET = d.greeting || 'Hi! What can I help you with today?';
   var CHIPS = (d.chips || '').split('|').filter(Boolean);
   var KEY = 'sc_' + SITE;
-  var st = { open: false, msgs: [], notified: false, busy: false, teaserOff: false };
-  try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.t > Date.now() - 864e5) { st.msgs = s.msgs || []; st.notified = !!s.notified; st.teaserOff = !!s.teaserOff; } } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), msgs: st.msgs.slice(-30), notified: st.notified, teaserOff: st.teaserOff })); } catch (e) {} }
+  var st = { open: false, msgs: [], notified: false, busy: false, teaserOff: false, sumN: 0 };
+  try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.t > Date.now() - 864e5) { st.msgs = s.msgs || []; st.notified = !!s.notified; st.teaserOff = !!s.teaserOff; st.sumN = s.sumN || 0; } } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), msgs: st.msgs.slice(-30), notified: st.notified, teaserOff: st.teaserOff, sumN: st.sumN })); } catch (e) {} }
   function track(name, p) { try { if (window.gtag) gtag('event', name, Object.assign({ chat_site: SITE }, p || {})); } catch (e) {} }
 
   var css = '#sc-root{--sc:' + ACC + ';--sc2:' + ACC2 + ';font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d2420}' +
@@ -120,8 +120,21 @@
         save(); typing.remove(); bubble('assistant', reply);
       })
       .catch(function () { typing.remove(); bubble('assistant', 'Sorry, I lost the connection. Please try again, or call ' + PHONE + '.'); })
-      .then(function () { st.busy = false; $('sc-send').disabled = false; });
+      .then(function () { st.busy = false; $('sc-send').disabled = false; idle(); });
   }
+  // Conversation summary email to the team: sent when the visitor leaves/hides the page or goes idle 5 min,
+  // and again (marked continued) only if new messages arrived since. text/plain avoids a CORS preflight so keepalive works on unload.
+  var idleT;
+  function summarize() {
+    clearTimeout(idleT);
+    var n = st.msgs.length;
+    if (st.busy || n <= st.sumN || !st.msgs.some(function (m) { return m.role === 'user'; })) return;
+    var update = st.sumN > 0; st.sumN = n; save();
+    try { fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ site: SITE, summary: true, update: update, page: location.href, messages: st.msgs.slice(-30) }) }).catch(function () {}); } catch (e) {}
+  }
+  function idle() { clearTimeout(idleT); idleT = setTimeout(summarize, 5 * 60000); }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') summarize(); });
+  window.addEventListener('pagehide', summarize);
   function leadTracked() { track('generate_lead', { method: 'chat' }); try { if (window.fbq) fbq('track', 'Lead', { content_name: 'website chat' }); } catch (e) {} }
   function leadForm() {
     if (log.querySelector('.sc-lead')) { log.querySelector('.sc-lead input').focus(); return; }
@@ -144,7 +157,7 @@
           if (!x.ok || !x.j.ok) throw new Error(x.j.error || 'failed');
           f.remove(); st.notified = true; leadTracked();
           var msg = 'Thanks, ' + (v('name').split(' ')[0] || 'got it') + '! Someone from our team will reach out soon. If it is urgent, call ' + PHONE + '.';
-          st.msgs.push({ role: 'assistant', content: msg }); save(); bubble('assistant', msg);
+          st.msgs.push({ role: 'assistant', content: msg }); save(); bubble('assistant', msg); idle();
         })
         .catch(function (e) { err.textContent = e.message && e.message !== 'failed' ? e.message : 'Sorry, that did not go through. Please call ' + PHONE + '.'; err.hidden = false; btn.disabled = false; btn.textContent = 'Send to the team'; });
     };
