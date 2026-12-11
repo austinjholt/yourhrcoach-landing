@@ -269,7 +269,7 @@ document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1471431344275677');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
+<noscript><img alt="" height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1471431344275677&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
@@ -496,10 +496,10 @@ src="https://www.facebook.com/tr?id=1471431344275677&ev=PageView&noscript=1"
   .footer-logo-icon { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: white; }
   .footer-logo-icon svg { width: 22px; height: 22px; }
   .footer-logo-text { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.6); }
-  .footer-links { display: flex; gap: 24px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 12px 24px; max-width: 100%; }
   .footer-links a { font-size: 12.5px; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.15s; }
   .footer-links a:hover { color: rgba(255,255,255,0.7); }
-  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+  .footer-copy { max-width: 100%; font-size: 12px; color: rgba(255,255,255,0.25); }
 
   /* ANIMATIONS */
   .fade-up { opacity: 1; transform: translateY(0); }
@@ -547,7 +547,7 @@ src="https://www.facebook.com/tr?id=1471431344275677&ev=PageView&noscript=1"
 
 <!-- NAV -->
 <nav>
-  <a href="/" class="nav-logo">
+  <a href="/" class="nav-logo" aria-label="YourHRCoach.ai home">
     <div class="nav-logo-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="5" y="5" width="42" height="42" rx="8" fill="#7bc9a0"/><rect x="53" y="5" width="42" height="42" rx="8" fill="#5cb85c"/><rect x="5" y="53" width="42" height="42" rx="8" fill="#5cb85c"/><rect x="53" y="53" width="42" height="42" rx="8" fill="#7bc9a0"/></svg></div>
     <span class="nav-logo-text">YourHRCoach.ai</span>
   </a>
@@ -1004,7 +1004,7 @@ src="https://www.facebook.com/tr?id=1471431344275677&ev=PageView&noscript=1"
   </a>
   <div class="footer-links">
     <a href="https://app.yourhrcoach.ai">Sign In</a>
-    <a href="/cdn-cgi/l/email-protection#741c1118181b340d1b01061c06171b15171c5a151d">Support</a>
+    <a href="mailto:hello@yourhrcoach.ai">Support</a>
     <a href="/pricing">Pricing</a>
     <a href="/for-hr-consultants">For HR Consultants</a>
     <a href="/vs/allmyhr">vs AllMyHR</a>
