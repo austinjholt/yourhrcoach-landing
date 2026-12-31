@@ -53,12 +53,12 @@ var YHC_PARTNER_PATHS = { '/emerson': 'emerson', '/emerson-live': 'emerson-live'
   }
   if (partner) onReady(function () { coBrand(partner); });
 
-  // Partner pricing: shown on any page with pricing cards when the visitor came in on a partner link,
-  // now or earlier (the remembered ref is the same one the app uses for the checkout coupon).
-  var priced = partner || (ref && YHC_PARTNERS[ref.split('-')[0]]);
-  if (priced && priced.pct) onReady(function () {
-    if (!partner && document.querySelector('.pricing-cards')) coBrand(priced, true);
-    partnerPricing(priced);
+  // Partner pricing: partner URLs only, like all partner branding. The plain domain must never show a
+  // partner, even to someone who used a partner link before (their remembered ref still gets the
+  // checkout coupon). Links to /pricing carry the code so the partner price follows them there.
+  if (partner && partner.pct) onReady(function () {
+    partnerPricing(partner);
+    document.querySelectorAll('a[href="/pricing"]').forEach(function (a) { a.setAttribute('href', '/pricing?ref=' + encodeURIComponent(fromUrl)); });
   });
 
   function onReady(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
@@ -139,7 +139,7 @@ var YHC_PARTNER_PATHS = { '/emerson': 'emerson', '/emerson-live': 'emerson-live'
     });
   }
 
-  function coBrand(p, navOnly) {
+  function coBrand(p) {
     var css = document.createElement('style');
     css.textContent =
       '.yhc-nav-x{color:#a0aec0;font-size:18px;font-weight:300;margin:0 2px}' +
@@ -164,7 +164,7 @@ var YHC_PARTNER_PATHS = { '/emerson': 'emerson', '/emerson-live': 'emerson-live'
       group.appendChild(logo); group.appendChild(x); group.appendChild(partnerMark(p, 'yhc-nav-partner'));
     }
 
-    var hero = !navOnly && document.querySelector('.hero-content');
+    var hero = document.querySelector('.hero-content');
     if (hero) {
       var strip = document.createElement('div'); strip.className = 'yhc-partner-strip';
       strip.appendChild(partnerMark(p, 'yhc-strip-logo'));
